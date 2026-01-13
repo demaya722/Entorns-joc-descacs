@@ -2,9 +2,13 @@ import java.util.Scanner;
 
 public class app {
     public static int opcio;
-
     int numJugadors;
+    int posicionsFigures;
+
+    int[] numFigures;
     String[] jugadors;
+
+    String[][] taulerEscacs;
 
     public static void main(String[] args) {
         app p = new app();
@@ -19,7 +23,7 @@ public class app {
             System.out.print("Escull una opcio: ");
             opcio = scanner.nextInt();
 
-        } while (opcio > 2);
+        } while (opcio > 3);
 
         switch (opcio) {
             case 1:
@@ -28,7 +32,8 @@ public class app {
                 break;
 
             case 2:
-                sortir(scanner);
+                System.out.println("Sortint del programa...");
+                break;
 
             default:
                 System.out.println("Numero incorrecte");
@@ -47,8 +52,10 @@ public class app {
 
     public void jocEscacs(Scanner scanner) {
         System.out.println();
+
         crearJugadrosPartida(scanner);
         mostrarJugadors(jugadors);
+        taulerDeJoc();
     }
 
     public void crearJugadrosPartida(Scanner scanner) {
@@ -72,14 +79,31 @@ public class app {
 
     public void mostrarJugadors(String[] jugadors) {
         System.out.println("============ JUGADORS REGISTRATS ============");
-        for (int i = 0; i < jugadors.length; i++) {
-            System.out.println("Jugador " + (i + 1) + ": " + jugadors[i]);
+        for (int nom = 0; nom < jugadors.length; nom++) {
+            System.out.println("Jugador " + (nom + 1) + ": " + jugadors[nom]);
         }
         System.out.println();
     }
 
-    public void sortir(Scanner scanner) {
+    public void taulerDeJoc() {
+        System.out.println("============ TAULER DE JOC ============");
 
+        taulerEscacs = new String[8][8];
+
+        // Tauler 
+        for(int fila = 0; fila < 8; fila++){
+            for(int columna = 0; columna < 8; columna++) {
+                taulerEscacs[fila][columna] = ".";
+            }
+        }
+
+        posicionsFigures(numFigures);
+
+    }
+
+    public void posicionsFigures(int[] numFigures) {
+        numFigures = new int[posicionsFigures];
+        
     }
 
 }
