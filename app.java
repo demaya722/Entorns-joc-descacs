@@ -46,13 +46,14 @@ public class app {
     }
 
     public void jocEscacs(Scanner scanner) {
-        System.out.println("==== JOC D'ESCACS ====");
-        mostrarJugadrosPartida(scanner);
+        System.out.println();
+        crearJugadrosPartida(scanner);
+        mostrarJugadors(jugadors);
     }
 
-    public void mostrarJugadrosPartida(Scanner scanner) {
+    public void crearJugadrosPartida(Scanner scanner) {
         do {
-            System.out.println("==== JUGADORS ====");
+            System.out.println("============ JUGADORS ============");
             System.out.print("Introdueix el nombre de jugadors (2 per jugar): ");
             numJugadors = scanner.nextInt();
 
@@ -65,7 +66,16 @@ public class app {
             System.out.print("Nom del jugador " + (nom + 1) + ": ");
             jugadors[nom] = scanner.nextLine();
         }
+        System.out.println();
 
+    }
+
+    public void mostrarJugadors(String[] jugadors) {
+        System.out.println("============ JUGADORS REGISTRATS ============");
+        for (int i = 0; i < jugadors.length; i++) {
+            System.out.println("Jugador " + (i + 1) + ": " + jugadors[i]);
+        }
+        System.out.println();
     }
 
     public void sortir(Scanner scanner) {
