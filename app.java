@@ -113,5 +113,14 @@ public class app {
 
     }
 
-    
+    public void mostrarTauler(int[] numFigures) {
+        for (int fila = 0; fila < 8; fila++) {
+            for (int col = 0; col < 8; col++) {
+                System.out.print(taulerEscacs[fila][col] + " ");
+            }
+            System.out.println();
+        }
+
+    }
+
 }
