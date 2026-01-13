@@ -90,20 +90,28 @@ public class app {
 
         taulerEscacs = new String[8][8];
 
-        // Tauler 
-        for(int fila = 0; fila < 8; fila++){
-            for(int columna = 0; columna < 8; columna++) {
+        // Tauler
+        for (int fila = 0; fila < 8; fila++) {
+            for (int columna = 0; columna < 8; columna++) {
                 taulerEscacs[fila][columna] = ".";
             }
         }
 
-        posicionsFigures(numFigures);
+        // Fugures negres
+        taulerEscacs[0] = new String[] { "t", "c", "a", "q", "k", "a", "c", "t" };
+        for (int columna = 0; columna < 8; columna++) {
+            taulerEscacs[1][columna] = "p";
+        }
+
+        // Figures blanques
+        taulerEscacs[7] = new String[] { "t", "c", "a", "q", "k", "a", "c", "t" };
+        for (int columna = 0; columna < 8; columna++) {
+            taulerEscacs[6][columna] = "p";
+        }
+
+        mostrarTauler(numFigures);
 
     }
 
-    public void posicionsFigures(int[] numFigures) {
-        numFigures = new int[posicionsFigures];
-        
-    }
-
+    
 }
