@@ -56,6 +56,7 @@ public class app {
         crearJugadrosPartida(scanner);
         mostrarJugadors(jugadors);
         taulerDeJoc();
+        tornDeJugadors(scanner);
     }
 
     public void crearJugadrosPartida(Scanner scanner) {
@@ -97,23 +98,27 @@ public class app {
             }
         }
 
-        // Fugures negres
+        figures();
+
+        mostrarTaulerAmbFigures(numFigures);
+
+    }
+
+    public void figures() {
+        // Negres
         taulerEscacs[0] = new String[] { "t", "c", "a", "q", "k", "a", "c", "t" };
         for (int columna = 0; columna < 8; columna++) {
             taulerEscacs[1][columna] = "p";
         }
 
-        // Figures blanques
-        taulerEscacs[7] = new String[] { "t", "c", "a", "q", "k", "a", "c", "t" };
+        // Blanques
+        taulerEscacs[7] = new String[] { "T", "C", "A", "Q", "K", "A", "C", "T" };
         for (int columna = 0; columna < 8; columna++) {
             taulerEscacs[6][columna] = "p";
         }
-
-        mostrarTauler(numFigures);
-
     }
 
-    public void mostrarTauler(int[] numFigures) {
+    public void mostrarTaulerAmbFigures(int[] numFigures) {
         for (int fila = 0; fila < 8; fila++) {
             for (int col = 0; col < 8; col++) {
                 System.out.print(taulerEscacs[fila][col] + " ");
@@ -121,6 +126,45 @@ public class app {
             System.out.println();
         }
 
+    }
+
+    public void tornDeJugadors(Scanner scanner) {
+        int mate;
+        boolean partidaActiva = true;
+        int jugadorActual = 0;
+
+        System.out.println();
+
+        while (partidaActiva) {
+            System.out.println("------------------------------------------");
+            System.out.println("Torn del jugador " + (jugadorActual + 1) + ", " + jugadors[jugadorActual] + ".");
+            scanner.nextLine();
+
+            escacMatMenu();
+            System.out.print("Escull una opcio: ");
+            mate = scanner.nextInt();
+
+            if (mate == 1) {
+                System.out.println("ESCAC MAT!");
+                System.out.println(jugadors[jugadorActual] + " HA GUANYAT!");
+                partidaActiva = false;
+            } else if (mate == 2) {
+                jugadorActual = (jugadorActual + 1) % numJugadors;
+            } else {
+                System.out.println("Opció incorrecta");
+            }
+            jugadorActual++;
+
+        }
+
+        // hacer pregunta si hay haque mate o no antes de cada turno con menu de SI/NO
+
+    }
+
+    public void escacMatMenu() {
+        System.out.println("Hi ha escac mat?");
+        System.out.println("1. Si");
+        System.out.println("2. No");
     }
 
 }
