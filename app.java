@@ -129,7 +129,6 @@ public class app {
     }
 
     public void tornDeJugadors(Scanner scanner) {
-        int mate;
         boolean partidaActiva = true;
         int jugadorActual = 0;
 
@@ -142,22 +141,29 @@ public class app {
 
             escacMatMenu();
             System.out.print("Escull una opcio: ");
-            mate = scanner.nextInt();
+            int mate = scanner.nextInt();
 
             if (mate == 1) {
+                int guanyador = (jugadorActual + 1) % numJugadors;
                 System.out.println("ESCAC MAT!");
-                System.out.println(jugadors[jugadorActual] + " HA GUANYAT!");
+                System.out.println(jugadors[guanyador] + " HA GUANYAT!");
                 partidaActiva = false;
-            } else if (mate == 2) {
+                continue;
+            }
+
+            scanner.nextLine(); 
+
+            System.out.print("Introdueix moviment (ex: e2 e4): ");
+            String moviment = scanner.nextLine();
+
+            if (movimentValid(moviment)) {
+                System.out.println("Moviment correcte.");
                 jugadorActual = (jugadorActual + 1) % numJugadors;
             } else {
-                System.out.println("Opció incorrecta");
+                System.out.println("Format incorrecte. Torna-ho a provar.");
             }
-            jugadorActual++;
 
         }
-
-        // hacer pregunta si hay haque mate o no antes de cada turno con menu de SI/NO
 
     }
 
@@ -166,5 +172,7 @@ public class app {
         System.out.println("1. Si");
         System.out.println("2. No");
     }
+
+    
 
 }
