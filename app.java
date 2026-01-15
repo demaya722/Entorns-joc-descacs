@@ -119,13 +119,21 @@ public class app {
     }
 
     public void mostrarTaulerAmbFigures(int[] numFigures) {
+
+        
+        System.out.println("    a b c d e f g h");
+        System.out.println("  -----------------");
+
         for (int fila = 0; fila < 8; fila++) {
+
+            System.out.print((8 - fila) + " | ");
+
             for (int col = 0; col < 8; col++) {
                 System.out.print(taulerEscacs[fila][col] + " ");
             }
+
             System.out.println();
         }
-
     }
 
     public void tornDeJugadors(Scanner scanner) {
@@ -151,9 +159,15 @@ public class app {
                 continue;
             }
 
-            scanner.nextLine(); 
+            System.out.println();
 
-            System.out.print("Introdueix moviment (ex: e2 e4): ");
+            mostrarTaulerAmbFigures(numFigures);
+
+            System.out.println();
+
+            scanner.nextLine();
+
+            System.out.print("Introdueix moviment: ");
             String moviment = scanner.nextLine();
 
             if (movimentValid(moviment)) {
