@@ -173,6 +173,30 @@ public class app {
         System.out.println("2. No");
     }
 
-    
+    public boolean movimentValid(String moviment) {
+        if (moviment.length() != 5)
+            return false;
+
+        char columna1 = moviment.charAt(0);
+        char fila1 = moviment.charAt(1);
+        char espai = moviment.charAt(2);
+        char columna2 = moviment.charAt(3);
+        char fila2 = moviment.charAt(4);
+
+        if (espai != ' ')
+            return false;
+
+        if (columna1 < 'a' || columna1 > 'h')
+            return false;
+        if (columna2 < 'a' || columna2 > 'h')
+            return false;
+
+        if (fila1 < '1' || fila1 > '8')
+            return false;
+        if (fila2 < '1' || fila2 > '8')
+            return false;
+
+        return true;
+    }
 
 }
