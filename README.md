@@ -73,11 +73,6 @@ Aquesta activitat consisteix en desenvolupar un programa funcional del joc d'esc
 - Testar cada component per separat
 - Integrar components progressivament
 
-### Fase 3: Proves i Ajustos
-- Provar totes les regles implementades
-- Verificar el comportament en casos límit
-- Optimitzar i refactoritzar codi
-
 ## Estructura Modular Recomanada
 
 ### Mòduls Principals
@@ -100,13 +95,3 @@ Aquesta activitat consisteix en desenvolupar un programa funcional del joc d'esc
    - Lectura de moviments de l'usuari
    - Validació del format d'entrada
    - Visualització del tauler i missatges
-
-## Criteris d'Avaluació
-- **Funcionalitat completa**: Implementació de tots els requeriments obligatoris
-- **Correctesa**: Regles implementades correctament i sense errors
-- **Modularitat**: Codi ben estructurat i organitzat
-- **Llegibilitat**: Noms descriptius, comentaris adequats, format consistent
-- **Robustesa**: Gestió adequada d'entrades incorrectes i errors
-- **Documentació**: Codi ben comentat i estructura clara
-
-## Exemple d'Execució
