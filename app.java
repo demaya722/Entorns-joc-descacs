@@ -143,7 +143,7 @@ public class app {
                 System.out.println(jugadors[guanyador] + " HA GUANYAT!");
                 partidaActiva = false;
                 novaPartida(scanner);
-                continue;
+                return;
 
             }
 
@@ -166,6 +166,65 @@ public class app {
         System.out.println("Hi ha escac mat?");
         System.out.println("1. Si");
         System.out.println("2. No");
+    }
+
+    public void novaPartida(Scanner scanner) {
+        int partida = 0;
+
+        do {
+            menuNovaPartida();
+            System.out.print("Que vols fer ara: ");
+            partida = scanner.nextInt();
+        } while (partida > 3);
+        switch (partida) {
+            case 1:
+                iniciemNovaPartida(scanner);
+                break;
+
+            case 2:
+                System.out.println("Sortin...");
+                break;
+
+            default:
+                break;
+        }
+
+    }
+
+    public void menuNovaPartida() {
+        System.out.println("=============== NOVA PARTIDA ================");
+        System.out.println("1. Nova partida");
+        System.out.println("2. Sortir");
+    }
+
+    public void iniciemNovaPartida(Scanner scanner) {
+        int opcio = 0;
+        do {
+            menuiniciemNovaPartida();
+            System.out.println("Com vols començar la partida: ");
+            opcio = scanner.nextInt();
+        } while (opcio > 3);
+        switch (opcio) {
+            case 1:
+                crearJugadrosPartida(scanner);
+                break;
+            case 2:
+                tornDeJugadors(scanner);
+                break;
+
+            default:
+                break;
+        }
+
+        taulerDeJoc();
+        tornDeJugadors(scanner);
+
+    }
+
+    public void menuiniciemNovaPartida() {
+        System.out.println("=============== COM JUGUEM ================");
+        System.out.println("1. Nous jugadors");
+        System.out.println("2. Mateixos jugadors");
     }
 
     public boolean movimentsValid(String moviment) {
@@ -275,60 +334,6 @@ public class app {
 
         mourePeca(filaOrigen, columnaOrigen, filaDesti, columnaDesti);
         return true;
-    }
-
-    public void novaPartida(Scanner scanner) {
-        int partida = 0;
-
-        do {
-            menuNovaPartida();
-            System.out.print("Que vols fer ara: ");
-            partida = scanner.nextInt();
-        } while (partida > 3);
-        switch (partida) {
-            case 1:
-                iniciemNovaPartida(scanner);
-                break;
-
-            case 2:
-                System.out.println("Sortin...");
-                break;
-
-            default:
-                break;
-        }
-
-    }
-
-    public void menuNovaPartida() {
-        System.out.println("=============== NOVA PARTIDA ================");
-        System.out.println("1. Nova partida");
-        System.out.println("2. Sortir");
-    }
-
-    public void iniciemNovaPartida(Scanner scanner) {
-        int opcio = 0;
-        do {
-            menuiniciemNovaPartida();
-            System.out.println("Com vols començar la partida: ");
-        } while (opcio > 3);
-        switch (opcio) {
-            case 1:
-            
-                break;
-            case 2:
-
-                break;
-
-            default:
-                break;
-        }
-    }
-
-    public void menuiniciemNovaPartida() {
-        System.out.println("=============== COM JUGUEM ================");
-        System.out.println("1. Nous jugadors");
-        System.out.println("2. Mateixos jugadors");
     }
 
     public boolean comprovarPosicions(int filaOrigen, int colOrigen, int filaDesti, int colDesti) {
