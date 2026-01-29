@@ -182,7 +182,7 @@ public class app {
                 break;
 
             case 2:
-                System.out.println("Sortin...");
+                System.out.println("Sortin de la partida...");
                 break;
 
             default:
@@ -201,7 +201,7 @@ public class app {
         int opcio = 0;
         do {
             menuiniciemNovaPartida();
-            System.out.println("Com vols començar la partida: ");
+            System.out.print("Com vols començar la partida: ");
             opcio = scanner.nextInt();
         } while (opcio > 3);
         switch (opcio) {
@@ -209,7 +209,6 @@ public class app {
                 crearJugadrosPartida(scanner);
                 break;
             case 2:
-                tornDeJugadors(scanner);
                 break;
 
             default:
