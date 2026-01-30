@@ -154,12 +154,12 @@ public class app {
             String moviment = scanner.nextLine();
 
             if (moviment.equalsIgnoreCase("Abandonar")) {
-            int guanyador = (jugadorActual + 1) % numJugadors;
-            System.out.println(jugadors[guanyador] + " HA GUANYAT PER ABANDONAR!");
-            partidaActiva = false;
-            novaPartida(scanner);
-            return;
-        }
+                int guanyador = (jugadorActual + 1) % numJugadors;
+                System.out.println(jugadors[guanyador] + " HA GUANYAT PER ABANDONAR!");
+                partidaActiva = false;
+                novaPartida(scanner);
+                return;
+            }
 
             if (movimentsValid(moviment, jugadorActual)) {
                 System.out.println("Moviment correcte.");
@@ -182,7 +182,13 @@ public class app {
         do {
             menuNovaPartida();
             System.out.print("Que vols fer ara: ");
-            partida = scanner.nextInt();
+            try {
+                partida = scanner.nextInt();
+            } catch (Exception e) {
+                System.out.println("Introdueix un numero valid.");
+                scanner.nextLine();
+                partida = 0;
+            }
         } while (partida > 3);
         switch (partida) {
             case 1:
@@ -210,7 +216,13 @@ public class app {
         do {
             menuiniciemNovaPartida();
             System.out.print("Com vols començar la partida: ");
-            opcio = scanner.nextInt();
+            try {
+                opcio = scanner.nextInt();
+            } catch (Exception e) {
+                System.out.println("Introdueix un numero valid.");
+                scanner.nextLine();
+                opcio = 0;
+            }
         } while (opcio > 3);
         switch (opcio) {
             case 1:
