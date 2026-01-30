@@ -138,10 +138,7 @@ public class app {
             int mate = scanner.nextInt();
 
             if (mate == 1) {
-                int guanyador = (jugadorActual + 1) % numJugadors;
-                System.out.println("ESCAC MAT!");
-                System.out.println(jugadors[guanyador] + " HA GUANYAT!");
-                partidaActiva = false;
+                anunciarGuanyador(scanner, partidaActiva);
                 novaPartida(scanner);
                 return;
 
@@ -176,6 +173,13 @@ public class app {
         System.out.println("2. No");
     }
 
+    public void anunciarGuanyador(Scanner scanner, boolean partidaActiva) {
+        int guanyador = (jugadorActual + 1) % numJugadors;
+        System.out.println("ESCAC MAT!");
+        System.out.println(jugadors[guanyador] + " HA GUANYAT!");
+        partidaActiva = false;
+    }
+
     public void novaPartida(Scanner scanner) {
         int partida = 0;
 
@@ -190,6 +194,7 @@ public class app {
                 partida = 0;
             }
         } while (partida > 3);
+
         switch (partida) {
             case 1:
                 iniciemNovaPartida(scanner);
@@ -224,6 +229,7 @@ public class app {
                 opcio = 0;
             }
         } while (opcio > 3);
+
         switch (opcio) {
             case 1:
                 crearJugadrosPartida(scanner);
