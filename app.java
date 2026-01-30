@@ -4,6 +4,7 @@ public class app {
     public static int opcio;
     int numJugadors;
     int posicionsFigures;
+    int jugadorActual = 0;
 
     int[] numFigures;
     String[] jugadors;
@@ -105,7 +106,7 @@ public class app {
         // Blanques
         taulerEscacs[7] = new String[] { "T", "C", "A", "Q", "K", "A", "C", "T" };
         for (int columna = 0; columna < 8; columna++) {
-            taulerEscacs[6][columna] = "p";
+            taulerEscacs[6][columna] = "P";
         }
     }
 
@@ -124,7 +125,6 @@ public class app {
 
     public void tornDeJugadors(Scanner scanner) {
         boolean partidaActiva = true;
-        int jugadorActual = 0;
 
         while (partidaActiva) {
             System.out.println("------------------------------------------");
@@ -153,11 +153,19 @@ public class app {
             System.out.print("Introdueix moviment (e2 e4): ");
             String moviment = scanner.nextLine();
 
-            if (movimentsValid(moviment)) {
+            if (moviment.equalsIgnoreCase("Abandonar")) {
+            int guanyador = (jugadorActual + 1) % numJugadors;
+            System.out.println(jugadors[guanyador] + " HA GUANYAT PER ABANDONAR!");
+            partidaActiva = false;
+            novaPartida(scanner);
+            return;
+        }
+
+            if (movimentsValid(moviment, jugadorActual)) {
                 System.out.println("Moviment correcte.");
                 jugadorActual = (jugadorActual + 1) % numJugadors;
             } else {
-                System.out.println("Format incorrecte. Torna-ho a provar.");
+                System.out.println("Moviment no vàlid. Torna-ho a provar");
             }
         }
     }
@@ -226,12 +234,11 @@ public class app {
         System.out.println("2. Mateixos jugadors");
     }
 
-    public boolean movimentsValid(String moviment) {
-        // Demanem que el moviment tingui 5 caracters, sino no sera valid
+    public boolean movimentsValid(String moviment, int jugadorActual) {
+        // Comprobar longitud
         if (moviment.length() != 5)
             return false;
 
-        // Separem els diferents caracters entre files i columnes
         char columna1 = moviment.charAt(0);
         char fila1 = moviment.charAt(1);
         char espai = moviment.charAt(2);
@@ -241,96 +248,38 @@ public class app {
         if (espai != ' ')
             return false;
 
-        // Comprovem que les columnes i files siguin valides
-        if (columna1 < 'a' || columna1 > 'h')
+        // Validar columnas y filas
+        if (columna1 < 'a' || columna1 > 'h' || columna2 < 'a' || columna2 > 'h')
             return false;
-        if (columna2 < 'a' || columna2 > 'h')
-            return false;
-
-        if (fila1 < '1' || fila1 > '8')
-            return false;
-        if (fila2 < '1' || fila2 > '8')
+        if (fila1 < '1' || fila1 > '8' || fila2 < '1' || fila2 > '8')
             return false;
 
-        // Convertim la columna d'origen (lletra) a un número
-        int columnaOrigen = 0;
-        if (columna1 == 'a')
-            columnaOrigen = 0;
-        if (columna1 == 'b')
-            columnaOrigen = 1;
-        if (columna1 == 'c')
-            columnaOrigen = 2;
-        if (columna1 == 'd')
-            columnaOrigen = 3;
-        if (columna1 == 'e')
-            columnaOrigen = 4;
-        if (columna1 == 'f')
-            columnaOrigen = 5;
-        if (columna1 == 'g')
-            columnaOrigen = 6;
-        if (columna1 == 'h')
-            columnaOrigen = 7;
+        // Convertir a índices
+        int columnaOrigen = columna1 - 'a';
+        int columnaDesti = columna2 - 'a';
+        int filaOrigen = 8 - (fila1 - '0');
+        int filaDesti = 8 - (fila2 - '0');
 
-        int columnaDesti = 0;
-        if (columna2 == 'a')
-            columnaDesti = 0;
-        if (columna2 == 'b')
-            columnaDesti = 1;
-        if (columna2 == 'c')
-            columnaDesti = 2;
-        if (columna2 == 'd')
-            columnaDesti = 3;
-        if (columna2 == 'e')
-            columnaDesti = 4;
-        if (columna2 == 'f')
-            columnaDesti = 5;
-        if (columna2 == 'g')
-            columnaDesti = 6;
-        if (columna2 == 'h')
-            columnaDesti = 7;
+        // --------- CONTROL DE COLOR DEL TURNO ---------
+        char peça = taulerEscacs[filaOrigen][columnaOrigen].charAt(0);
 
-        // Convertim la fila d'origen i fila desti
-        // El tauler està al revés a l'array, per això la fila 8 és la 0
-        int filaOrigen = 0;
-        if (fila1 == '1')
-            filaOrigen = 7;
-        if (fila1 == '2')
-            filaOrigen = 6;
-        if (fila1 == '3')
-            filaOrigen = 5;
-        if (fila1 == '4')
-            filaOrigen = 4;
-        if (fila1 == '5')
-            filaOrigen = 3;
-        if (fila1 == '6')
-            filaOrigen = 2;
-        if (fila1 == '7')
-            filaOrigen = 1;
-        if (fila1 == '8')
-            filaOrigen = 0;
-
-        int filaDesti = 0;
-        if (fila2 == '1')
-            filaDesti = 7;
-        if (fila2 == '2')
-            filaDesti = 6;
-        if (fila2 == '3')
-            filaDesti = 5;
-        if (fila2 == '4')
-            filaDesti = 4;
-        if (fila2 == '5')
-            filaDesti = 3;
-        if (fila2 == '6')
-            filaDesti = 2;
-        if (fila2 == '7')
-            filaDesti = 1;
-        if (fila2 == '8')
-            filaDesti = 0;
-
-        if (!comprovarPosicions(filaOrigen, columnaOrigen, filaDesti, columnaDesti)) {
-            return false;
+        if (jugadorActual == 0) { // Blancas
+            if (!Character.isUpperCase(peça)) {
+                System.out.println("No pots moure una peça negra! És el torn de les blanques.");
+                return false;
+            }
+        } else { // Negras
+            if (!Character.isLowerCase(peça)) {
+                System.out.println("No pots moure una peça blanca! És el torn de les negres.");
+                return false;
+            }
         }
 
+        // Comprobar que hay una pieza en origen
+        if (!comprovarPosicions(filaOrigen, columnaOrigen, filaDesti, columnaDesti))
+            return false;
+
+        // Mover pieza
         mourePeca(filaOrigen, columnaOrigen, filaDesti, columnaDesti);
         return true;
     }
