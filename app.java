@@ -141,7 +141,6 @@ public class app {
                 anunciarGuanyador(scanner, partidaActiva);
                 novaPartida(scanner);
                 return;
-
             }
 
             mostrarTaulerAmbFigures(numFigures);
@@ -151,9 +150,7 @@ public class app {
             String moviment = scanner.nextLine();
 
             if (moviment.equalsIgnoreCase("Abandonar")) {
-                int guanyador = (jugadorActual + 1) % numJugadors;
-                System.out.println(jugadors[guanyador] + " HA GUANYAT PER ABANDONAR!");
-                partidaActiva = false;
+                jugadorAbandona(scanner, partidaActiva);
                 novaPartida(scanner);
                 return;
             }
@@ -177,6 +174,12 @@ public class app {
         int guanyador = (jugadorActual + 1) % numJugadors;
         System.out.println("ESCAC MAT!");
         System.out.println(jugadors[guanyador] + " HA GUANYAT!");
+        partidaActiva = false;
+    }
+
+    public void jugadorAbandona(Scanner scanner, boolean partidaActiva) {
+        int guanyador = (jugadorActual + 1) % numJugadors;
+        System.out.println(jugadors[guanyador] + " HA GUANYAT PER ABANDONAR!");
         partidaActiva = false;
     }
 
