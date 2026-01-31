@@ -8,6 +8,8 @@ public class app {
     String peca;
     String pecaOrigen;
     String pecaDesti;
+    String pecesMenjadesBlanques = "";
+    String pecesMenjadesNegres = "";
 
     int[] numFigures;
     String[] jugadors;
@@ -162,6 +164,9 @@ public class app {
             if (movimentsValid(moviment, jugadorActual)) {
                 System.out.println("Moviment correcte.");
                 jugadorActual = (jugadorActual + 1) % numJugadors;
+
+                mostrarPecesMenjades();
+
             } else {
                 System.out.println("Moviment no vàlid. Torna-ho a provar");
             }
@@ -285,7 +290,24 @@ public class app {
         int filaOrigen = 8 - (fila1 - '0');
         int filaDesti = 8 - (fila2 - '0');
 
-        // --------- CONTROL DEL COLOR DEL TORN ---------
+        if (!controlColorTorns(filaOrigen, columnaOrigen, jugadorActual))
+            return false;
+
+        // Comprovar que hi ha una peça a l'origen
+        if (!comprovarPosicions(filaOrigen, columnaOrigen, filaDesti, columnaDesti))
+            return false;
+
+        if (!noMatarPecaDelMateixColor(filaOrigen, columnaOrigen, filaDesti, columnaDesti))
+            return false;
+
+        // Moure la peça
+        mourePeca(filaOrigen, columnaOrigen, filaDesti, columnaDesti);
+        return true;
+
+    }
+
+    public boolean controlColorTorns(int filaOrigen, int columnaOrigen, int jugadorActual) {
+
         char peça = taulerEscacs[filaOrigen][columnaOrigen].charAt(0);
 
         if (jugadorActual == 0) { // Blanques
@@ -300,15 +322,16 @@ public class app {
             }
         }
 
-        // Comprovar que hi ha una peça a l'origen
-        if (!comprovarPosicions(filaOrigen, columnaOrigen, filaDesti, columnaDesti))
-            return false;
+        return true;
+    }
 
-        // --------- NO MATAR PECES DEL MATEIX COLOR ---------
+    public boolean noMatarPecaDelMateixColor(int filaOrigen, int columnaOrigen, int filaDesti, int columnaDesti) {
+
         String pecaOrigen = taulerEscacs[filaOrigen][columnaOrigen];
         String pecaDesti = taulerEscacs[filaDesti][columnaDesti];
 
         if (!pecaDesti.equals(".")) {
+
             char o = pecaOrigen.charAt(0);
             char d = pecaDesti.charAt(0);
 
@@ -323,10 +346,7 @@ public class app {
             }
         }
 
-        // Moure la peça
-        mourePeca(filaOrigen, columnaOrigen, filaDesti, columnaDesti);
         return true;
-
     }
 
     public boolean comprovarPosicions(int filaOrigen, int colOrigen, int filaDesti, int colDesti) {
@@ -342,11 +362,22 @@ public class app {
 
         if (!pecaMatada.equals(".")) {
             System.out.println("Has matat la peça: " + nomPeces(pecaMatada));
+
+            if (Character.isUpperCase(pecaMatada.charAt(0))) {
+                pecesMenjadesBlanques += pecaMatada + " ";
+            } else {
+                pecesMenjadesNegres += pecaMatada + " ";
+            }
         }
 
         taulerEscacs[filaDesti][colDesti] = taulerEscacs[filaOrigen][colOrigen];
         taulerEscacs[filaOrigen][colOrigen] = ".";
         System.out.println("Peça moguda.");
+    }
+
+    public void mostrarPecesMenjades() {
+        System.out.println("Peces menjades per les blanques: " + pecesMenjadesBlanques);
+        System.out.println("Peces menjades per les negres: " + pecesMenjadesNegres);
     }
 
     public String nomPeces(String peca) {
