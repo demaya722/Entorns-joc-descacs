@@ -6,6 +6,8 @@ public class app {
     int posicionsFigures;
     int jugadorActual = 0;
     String peca;
+    String pecaOrigen;
+    String pecaDesti;
 
     int[] numFigures;
     String[] jugadors;
@@ -258,7 +260,7 @@ public class app {
     }
 
     public boolean movimentsValid(String moviment, int jugadorActual) {
-        // Comprobar longitud
+        // Comprovar longitud
         if (moviment.length() != 5)
             return false;
 
@@ -271,40 +273,60 @@ public class app {
         if (espai != ' ')
             return false;
 
-        // Validar columnas y filas
+        // Validar columnes i files
         if (columna1 < 'a' || columna1 > 'h' || columna2 < 'a' || columna2 > 'h')
             return false;
         if (fila1 < '1' || fila1 > '8' || fila2 < '1' || fila2 > '8')
             return false;
 
-        // Convertir a índices
+        // Convertir a índexs
         int columnaOrigen = columna1 - 'a';
         int columnaDesti = columna2 - 'a';
         int filaOrigen = 8 - (fila1 - '0');
         int filaDesti = 8 - (fila2 - '0');
 
-        // --------- CONTROL DE COLOR DEL TURNO ---------
+        // --------- CONTROL DEL COLOR DEL TORN ---------
         char peça = taulerEscacs[filaOrigen][columnaOrigen].charAt(0);
 
-        if (jugadorActual == 0) { // Blancas
+        if (jugadorActual == 0) { // Blanques
             if (!Character.isUpperCase(peça)) {
                 System.out.println("No pots moure una peça negra! És el torn de les blanques.");
                 return false;
             }
-        } else { // Negras
+        } else { // Negres
             if (!Character.isLowerCase(peça)) {
                 System.out.println("No pots moure una peça blanca! És el torn de les negres.");
                 return false;
             }
         }
 
-        // Comprobar que hay una pieza en origen
+        // Comprovar que hi ha una peça a l'origen
         if (!comprovarPosicions(filaOrigen, columnaOrigen, filaDesti, columnaDesti))
             return false;
 
-        // Mover pieza
+        // --------- NO MATAR PECES DEL MATEIX COLOR ---------
+        String pecaOrigen = taulerEscacs[filaOrigen][columnaOrigen];
+        String pecaDesti = taulerEscacs[filaDesti][columnaDesti];
+
+        if (!pecaDesti.equals(".")) {
+            char o = pecaOrigen.charAt(0);
+            char d = pecaDesti.charAt(0);
+
+            if (Character.isUpperCase(o) && Character.isUpperCase(d)) {
+                System.out.println("No pots matar una peça blanca!");
+                return false;
+            }
+
+            if (Character.isLowerCase(o) && Character.isLowerCase(d)) {
+                System.out.println("No pots matar una peça negra!");
+                return false;
+            }
+        }
+
+        // Moure la peça
         mourePeca(filaOrigen, columnaOrigen, filaDesti, columnaDesti);
         return true;
+
     }
 
     public boolean comprovarPosicions(int filaOrigen, int colOrigen, int filaDesti, int colDesti) {
