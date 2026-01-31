@@ -5,6 +5,7 @@ public class app {
     int numJugadors;
     int posicionsFigures;
     int jugadorActual = 0;
+    String peca;
 
     int[] numFigures;
     String[] jugadors;
@@ -141,6 +142,7 @@ public class app {
                 anunciarGuanyador(scanner, partidaActiva);
                 novaPartida(scanner);
                 return;
+
             }
 
             mostrarTaulerAmbFigures(numFigures);
@@ -314,8 +316,45 @@ public class app {
     }
 
     public void mourePeca(int filaOrigen, int colOrigen, int filaDesti, int colDesti) {
+        String pecaMatada = taulerEscacs[filaDesti][colDesti];
+
+        if (!pecaMatada.equals(".")) {
+            System.out.println("Has matat la peça: " + nomPeces(pecaMatada));
+        }
+
         taulerEscacs[filaDesti][colDesti] = taulerEscacs[filaOrigen][colOrigen];
         taulerEscacs[filaOrigen][colOrigen] = ".";
         System.out.println("Peça moguda.");
+    }
+
+    public String nomPeces(String peca) {
+        switch (peca) {
+            case "P":
+                return "Peó blanc";
+            case "p":
+                return "Peó negre";
+            case "T":
+                return "Torre blanca";
+            case "t":
+                return "Torre negra";
+            case "C":
+                return "Cavall blanc";
+            case "c":
+                return "Cavall negre";
+            case "A":
+                return "Alfil blanc";
+            case "a":
+                return "Alfil negre";
+            case "Q":
+                return "Reina blanca";
+            case "q":
+                return "Reina negra";
+            case "K":
+                return "Rei blanc";
+            case "k":
+                return "Rei negre";
+            default:
+                return "Peça desconeguda";
+        }
     }
 }
