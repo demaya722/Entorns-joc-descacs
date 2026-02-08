@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class app {
+public class App {
     public static int opcio;
     int numJugadors;
     int posicionsFigures;
@@ -22,7 +22,7 @@ public class app {
     String[][] taulerEscacs;
 
     public static void main(String[] args) {
-        app p = new app();
+        App p = new App();
         p.principal();
     }
 
