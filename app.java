@@ -5,15 +5,20 @@ public class app {
     int numJugadors;
     int posicionsFigures;
     int jugadorActual = 0;
+
+    // Variables per guardar informació sobre peces i moviments
     String peca;
     String pecaOrigen;
     String pecaDesti;
+
+    // Aquí es guarden les peces capturades durant la partida
     String pecesMenjadesBlanques = "";
     String pecesMenjadesNegres = "";
 
     int[] numFigures;
     String[] jugadors;
 
+    // Tauler d'escacs (8x8)
     String[][] taulerEscacs;
 
     public static void main(String[] args) {
@@ -24,12 +29,17 @@ public class app {
     public void principal() {
         Scanner scanner = new Scanner(System.in);
 
+        // Menú principal del programa
         do {
             menuPrincipal(scanner);
             System.out.print("Escull una opcio: ");
             opcio = scanner.nextInt();
 
-        } while (opcio > 3);
+            if (opcio < 1 || opcio > 2) {
+                System.out.println("Opcio incorrecta. Torna-ho a provar.");
+            }
+
+        } while (opcio < 1 || opcio > 2);
 
         switch (opcio) {
             case 1:
@@ -44,6 +54,7 @@ public class app {
                 System.out.println("Numero incorrecte");
                 break;
         }
+
         scanner.close();
     }
 
@@ -62,10 +73,17 @@ public class app {
     }
 
     public void crearJugadrosPartida(Scanner scanner) {
+
+        // Control per assegurar que hi ha mínim 2 jugadors
         do {
             System.out.println("================= JUGADORS ==================");
             System.out.print("Introdueix el nombre de jugadors (2 per jugar): ");
             numJugadors = scanner.nextInt();
+
+            if (numJugadors < 2) {
+                System.out.println("Error: han de ser minim 2 jugadors.");
+            }
+
         } while (numJugadors < 2);
 
         scanner.nextLine();
@@ -91,12 +109,14 @@ public class app {
 
         taulerEscacs = new String[8][8];
 
+        // Inicialitzem el tauler amb punts (caselles buides)
         for (int fila = 0; fila < 8; fila++) {
             for (int columna = 0; columna < 8; columna++) {
                 taulerEscacs[fila][columna] = ".";
             }
         }
 
+        // Col·loquem les peces inicials
         figures();
         mostrarTaulerAmbFigures(numFigures);
     }
@@ -131,6 +151,7 @@ public class app {
     public void tornDeJugadors(Scanner scanner) {
         boolean partidaActiva = true;
 
+        // Bucle principal de la partida (torns)
         while (partidaActiva) {
             System.out.println("------------------------------------------");
             System.out.println("Torn del jugador " + (jugadorActual + 1) + ", " + jugadors[jugadorActual] + ".");
@@ -142,11 +163,11 @@ public class app {
             System.out.print("Escull una opcio : ");
             int mate = scanner.nextInt();
 
+            // Si l'usuari diu que hi ha escac mat, acaba la partida
             if (mate == 1) {
                 anunciarGuanyador(scanner, partidaActiva);
                 novaPartida(scanner);
                 return;
-
             }
 
             mostrarTaulerAmbFigures(numFigures);
@@ -155,12 +176,14 @@ public class app {
             System.out.print("Introdueix moviment (e2 e4): ");
             String moviment = scanner.nextLine();
 
+            // Si el jugador escriu "Abandonar", perd la partida
             if (moviment.equalsIgnoreCase("Abandonar")) {
                 jugadorAbandona(scanner, partidaActiva);
                 novaPartida(scanner);
                 return;
             }
 
+            // Validem el moviment abans de moure cap peça
             if (movimentsValid(moviment, jugadorActual)) {
                 System.out.println("Moviment correcte.");
                 jugadorActual = (jugadorActual + 1) % numJugadors;
@@ -168,7 +191,7 @@ public class app {
                 mostrarPecesMenjades();
 
             } else {
-                System.out.println("Moviment no vàlid. Torna-ho a provar");
+                System.out.println("Moviment no vàlid. Torna-ho a provar.");
             }
         }
     }
@@ -183,18 +206,23 @@ public class app {
         int guanyador = (jugadorActual + 1) % numJugadors;
         System.out.println("ESCAC MAT!");
         System.out.println(jugadors[guanyador] + " HA GUANYAT!");
+
+        // Aquesta variable no afecta al while perquè és una còpia
         partidaActiva = false;
     }
 
     public void jugadorAbandona(Scanner scanner, boolean partidaActiva) {
         int guanyador = (jugadorActual + 1) % numJugadors;
         System.out.println(jugadors[guanyador] + " HA GUANYAT PER ABANDONAR!");
+
+        // Igual que a l'altre mètode, no canvia el bucle principal
         partidaActiva = false;
     }
 
     public void novaPartida(Scanner scanner) {
         int partida = 0;
 
+        // Control d'errors perquè l'usuari introdueixi un número correcte
         do {
             menuNovaPartida();
             System.out.print("Que vols fer ara: ");
@@ -205,7 +233,12 @@ public class app {
                 scanner.nextLine();
                 partida = 0;
             }
-        } while (partida > 3);
+
+            if (partida < 1 || partida > 2) {
+                System.out.println("Opcio incorrecta.");
+            }
+
+        } while (partida < 1 || partida > 2);
 
         switch (partida) {
             case 1:
@@ -219,7 +252,6 @@ public class app {
             default:
                 break;
         }
-
     }
 
     public void menuNovaPartida() {
@@ -230,6 +262,7 @@ public class app {
 
     public void iniciemNovaPartida(Scanner scanner) {
         int opcio = 0;
+
         do {
             menuiniciemNovaPartida();
             System.out.print("Com vols començar la partida: ");
@@ -240,12 +273,18 @@ public class app {
                 scanner.nextLine();
                 opcio = 0;
             }
-        } while (opcio > 3);
+
+            if (opcio < 1 || opcio > 2) {
+                System.out.println("Opcio incorrecta.");
+            }
+
+        } while (opcio < 1 || opcio > 2);
 
         switch (opcio) {
             case 1:
                 crearJugadrosPartida(scanner);
                 break;
+
             case 2:
                 break;
 
@@ -253,9 +292,9 @@ public class app {
                 break;
         }
 
+        // Reiniciem el tauler i comença la partida
         taulerDeJoc();
         tornDeJugadors(scanner);
-
     }
 
     public void menuiniciemNovaPartida() {
@@ -265,9 +304,12 @@ public class app {
     }
 
     public boolean movimentsValid(String moviment, int jugadorActual) {
-        // Comprovar longitud
-        if (moviment.length() != 5)
+
+        // Comprovem que el format sigui correcte (exemple: e2 e4)
+        if (moviment.length() != 5) {
+            System.out.println("Error: format incorrecte. Exemple correcte: e2 e4");
             return false;
+        }
 
         char columna1 = moviment.charAt(0);
         char fila1 = moviment.charAt(1);
@@ -275,47 +317,57 @@ public class app {
         char columna2 = moviment.charAt(3);
         char fila2 = moviment.charAt(4);
 
-        if (espai != ' ')
+        if (espai != ' ') {
+            System.out.println("Error: falta l'espai entre posicions. Exemple: e2 e4");
             return false;
+        }
 
-        // Validar columnes i files
-        if (columna1 < 'a' || columna1 > 'h' || columna2 < 'a' || columna2 > 'h')
+        // Validem que les columnes estiguin entre a i h
+        if (columna1 < 'a' || columna1 > 'h' || columna2 < 'a' || columna2 > 'h') {
+            System.out.println("Error: columna incorrecta (ha de ser entre a i h).");
             return false;
-        if (fila1 < '1' || fila1 > '8' || fila2 < '1' || fila2 > '8')
-            return false;
+        }
 
-        // Convertir a índexs
+        // Validem que les files estiguin entre 1 i 8
+        if (fila1 < '1' || fila1 > '8' || fila2 < '1' || fila2 > '8') {
+            System.out.println("Error: fila incorrecta (ha de ser entre 1 i 8).");
+            return false;
+        }
+
+        // Convertim les posicions a índexs del tauler
         int columnaOrigen = columna1 - 'a';
         int columnaDesti = columna2 - 'a';
         int filaOrigen = 8 - (fila1 - '0');
         int filaDesti = 8 - (fila2 - '0');
 
+        // Comprovem que el jugador mogui una peça del seu color
         if (!controlColorTorns(filaOrigen, columnaOrigen, jugadorActual))
             return false;
 
-        // Comprovar que hi ha una peça a l'origen
+        // Comprovem que hi hagi una peça a l'origen
         if (!comprovarPosicions(filaOrigen, columnaOrigen, filaDesti, columnaDesti))
             return false;
 
+        // No es pot matar una peça del mateix color
         if (!noMatarPecaDelMateixColor(filaOrigen, columnaOrigen, filaDesti, columnaDesti))
             return false;
 
-        // Moure la peça
+        // Si tot és correcte, es mou la peça
         mourePeca(filaOrigen, columnaOrigen, filaDesti, columnaDesti);
         return true;
-
     }
 
     public boolean controlColorTorns(int filaOrigen, int columnaOrigen, int jugadorActual) {
 
         char peça = taulerEscacs[filaOrigen][columnaOrigen].charAt(0);
 
-        if (jugadorActual == 0) { // Blanques
+        // Jugador 0 = blanques (majúscules), jugador 1 = negres (minúscules)
+        if (jugadorActual == 0) {
             if (!Character.isUpperCase(peça)) {
                 System.out.println("No pots moure una peça negra! És el torn de les blanques.");
                 return false;
             }
-        } else { // Negres
+        } else {
             if (!Character.isLowerCase(peça)) {
                 System.out.println("No pots moure una peça blanca! És el torn de les negres.");
                 return false;
@@ -350,16 +402,20 @@ public class app {
     }
 
     public boolean comprovarPosicions(int filaOrigen, int colOrigen, int filaDesti, int colDesti) {
+
+        // Si hi ha un punt ".", significa que no hi ha peça
         if (taulerEscacs[filaOrigen][colOrigen].equals(".")) {
             System.out.println("No hi ha cap peça a la posició d'origen.");
             return false;
         }
+
         return true;
     }
 
     public void mourePeca(int filaOrigen, int colOrigen, int filaDesti, int colDesti) {
         String pecaMatada = taulerEscacs[filaDesti][colDesti];
 
+        // Si la casella destí no està buida, vol dir que s'ha capturat una peça
         if (!pecaMatada.equals(".")) {
             System.out.println("Has matat la peça: " + nomPeces(pecaMatada));
 
